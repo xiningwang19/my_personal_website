@@ -37,9 +37,7 @@ The JSON file uses this format:
     {
       "src": "/gallery/set-name/photo-01.jpg",
       "alt": "An accessible description of the photo",
-      "caption": "An optional visible caption.",
-      "width": 2400,
-      "height": 1600
+      "caption": "An optional visible caption."
     }
   ]
 }
@@ -60,10 +58,8 @@ details and appear as cover cards in the Projects tab.
 title: "Project title"
 date: "2026-07-26"
 summary: "A short project introduction."
-cover: "/gallery/project-name/cover.jpg"
+cover: "/projects/project-name/cover.jpg"
 coverAlt: "An accessible description of the cover"
-coverWidth: 2400
-coverHeight: 1600
 tags:
   - Next.js
   - TypeScript
@@ -89,13 +85,26 @@ deployment rules apply as for a manual edit.
 
 - **Home and About** edits the introduction, biography and contact links.
 - **Writings** and **Projects** store the editor body as Markdown.
-- **Gallery** uses the first photo as the cover. Enter the actual pixel
-  dimensions for each photo and project cover. Media opens at `public/`.
-  Upload sets under `gallery/<set-name>/` and leave the site logo and
-  background in place.
+- **Gallery** uses the first photo as the cover. The site reads dimensions
+  from the files automatically for gallery photos and project covers.
 - Use lowercase ASCII letters, numbers and hyphens for entry filenames
   before the extension. Renaming an existing file changes its URL.
 - New entries default to unpublished. Complete required fields even for
   drafts, since the build reads them too. Drafts and uploaded media are
   visible to anyone who can read the repository. Switch Published on and
   save to include the entry in the next build.
+
+### Upload images
+
+Use Upload in a photo or cover field, or insert an image in the rich-text
+editor. The picker starts in `public/gallery`, `public/projects` or
+`public/writings` according to the section. Pages CMS assigns a random
+filename and stores the upload in GitHub. Save the entry to record its
+public URL (for example, `/projects/example.webp`). To reuse a file,
+select it from the media library instead of uploading it again.
+
+Use web-ready JPEG, PNG, WebP, GIF or AVIF files. Uploads are public,
+including files used in drafts. Remove private metadata before uploading.
+Replacing a reference does not clean up old uploads. Check for other uses
+before deleting a file in Media. Missing gallery photos or project covers
+will fail the build and identify the affected entry.

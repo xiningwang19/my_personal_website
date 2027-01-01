@@ -1,3 +1,4 @@
+import { imageDimensions } from "./image-dimensions";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -56,22 +57,17 @@ function validatePhoto(
     typeof value.src !== "string" ||
     !value.src.startsWith("/") ||
     typeof value.alt !== "string" ||
-    !value.alt.trim() ||
-    typeof value.width !== "number" ||
-    value.width <= 0 ||
-    typeof value.height !== "number" ||
-    value.height <= 0
+    !value.alt.trim()
   ) {
     throw new Error(
-      `${fileName}: photo ${index + 1} requires src, alt, width, and height.`,
+      `${fileName}: photo ${index + 1} requires src and alt.`,
     );
   }
 
   return {
     src: value.src,
     alt: value.alt,
-    width: value.width,
-    height: value.height,
+    ...imageDimensions(value.src, fileName),
     ...(typeof value.caption === "string" && value.caption.trim()
       ? { caption: value.caption }
       : {}),

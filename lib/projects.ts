@@ -1,3 +1,4 @@
+import { imageDimensions } from "./image-dimensions";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -26,8 +27,6 @@ type Frontmatter = {
   summary?: unknown;
   cover?: unknown;
   coverAlt?: unknown;
-  coverWidth?: unknown;
-  coverHeight?: unknown;
   tags?: unknown;
   published?: unknown;
 };
@@ -72,17 +71,15 @@ function readProject(fileName: string): Project & { published: boolean } {
     typeof frontmatter.cover !== "string" ||
     !frontmatter.cover.startsWith("/") ||
     typeof frontmatter.coverAlt !== "string" ||
-    !frontmatter.coverAlt.trim() ||
-    typeof frontmatter.coverWidth !== "number" ||
-    frontmatter.coverWidth <= 0 ||
-    typeof frontmatter.coverHeight !== "number" ||
-    frontmatter.coverHeight <= 0
+    !frontmatter.coverAlt.trim()
   ) {
-    throw new Error(
-      `${fileName}: cover, coverAlt, coverWidth, and coverHeight are required.`,
-    );
+    throw new Error(`${fileName}: cover and coverAlt are required.`);
   }
 
+  const { width: coverWidth, height: coverHeight } = imageDimensions(
+    frontmatter.cover,
+    fileName,
+  );
   const tags = Array.isArray(frontmatter.tags)
     ? frontmatter.tags.filter((tag): tag is string => typeof tag === "string")
     : [];
@@ -94,8 +91,8 @@ function readProject(fileName: string): Project & { published: boolean } {
     summary: frontmatter.summary,
     cover: frontmatter.cover,
     coverAlt: frontmatter.coverAlt,
-    coverWidth: frontmatter.coverWidth,
-    coverHeight: frontmatter.coverHeight,
+    coverWidth,
+    coverHeight,
     tags,
     published: frontmatter.published === true,
     content,

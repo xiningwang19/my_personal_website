@@ -1,6 +1,8 @@
 media:
   input: public
   output: "/"
+  rename: random
+  extensions: [jpg, jpeg, png, webp, gif, avif]
 
 content:
   - name: profile
@@ -46,7 +48,7 @@ content:
       - { name: published, label: Published, type: boolean, default: false }
       - { name: summary, label: Summary, type: text, required: true }
       - { name: tags, label: Tags, type: string, list: true }
-      - { name: body, label: Content, type: rich-text }
+      - { name: body, label: Content, type: rich-text, options: { path: public/writings } }
 
   - name: projects
     label: Projects
@@ -62,11 +64,9 @@ content:
       - { name: published, label: Published, type: boolean, default: false }
       - { name: summary, label: Summary, type: text, required: true }
       - { name: tags, label: Tags, type: string, list: true }
-      - { name: cover, label: Cover, type: image, required: true }
+      - { name: cover, label: Cover, type: image, required: true, options: { path: public/projects } }
       - { name: coverAlt, label: Alternative text, type: string, required: true }
-      - { name: coverWidth, label: Width in pixels, type: number, required: true, options: { min: 1 } }
-      - { name: coverHeight, label: Height in pixels, type: number, required: true, options: { min: 1 } }
-      - { name: body, label: Content, type: rich-text }
+      - { name: body, label: Content, type: rich-text, options: { path: public/projects } }
 
   - name: gallery
     label: Gallery
@@ -88,8 +88,6 @@ content:
         list:
           min: 1
         fields:
-          - { name: src, label: Photo, type: image, required: true }
+          - { name: src, label: Photo, type: image, required: true, options: { path: public/gallery } }
           - { name: alt, label: Alternative text, type: string, required: true }
           - { name: caption, label: Caption, type: string }
-          - { name: width, label: Width in pixels, type: number, required: true, options: { min: 1 } }
-          - { name: height, label: Height in pixels, type: number, required: true, options: { min: 1 } }

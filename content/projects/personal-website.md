@@ -4,8 +4,6 @@ date: "2026-07-26"
 summary: "A file-driven personal website for projects, writings, and photo sets."
 cover: "/logo.png"
 coverAlt: "Portrait used as the Hsi-Ning Wang website logo"
-coverWidth: 959
-coverHeight: 959
 tags:
   - Next.js
   - TypeScript
