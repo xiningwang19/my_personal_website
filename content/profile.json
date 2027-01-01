@@ -1,0 +1,16 @@
+{
+  "home": "Welcome. This is my personal website — a quiet place for my work, notes, and the things I am exploring.",
+  "about": "I'm Hsi-Ning Wang. I care about clear thinking, useful work, and simple digital experiences built with attention to detail.",
+  "instagram": {
+    "url": "https://www.instagram.com/hsiningwow/",
+    "label": "@hsiningwow"
+  },
+  "linkedin": {
+    "url": "https://www.linkedin.com/in/hsiningwang/",
+    "label": "hsiningwang"
+  },
+  "github": {
+    "url": "https://github.com/tonyxwang19",
+    "label": "tonyxwang19"
+  }
+}

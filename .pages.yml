@@ -1,0 +1,95 @@
+media:
+  input: public
+  output: "/"
+
+content:
+  - name: profile
+    label: Home and About
+    type: file
+    path: content/profile.json
+    fields:
+      - { name: home, label: Home introduction, type: text, required: true }
+      - { name: about, label: Biography, type: text, required: true }
+      - name: instagram
+        label: Instagram
+        type: object
+        required: true
+        fields:
+          - { name: url, label: Profile URL, type: string, required: true, pattern: { regex: '^https://\S+$', message: Use an HTTPS URL } }
+          - { name: label, label: Display text, type: string, required: true }
+      - name: linkedin
+        label: LinkedIn
+        type: object
+        required: true
+        fields:
+          - { name: url, label: Profile URL, type: string, required: true, pattern: { regex: '^https://\S+$', message: Use an HTTPS URL } }
+          - { name: label, label: Display text, type: string, required: true }
+      - name: github
+        label: GitHub
+        type: object
+        required: true
+        fields:
+          - { name: url, label: Profile URL, type: string, required: true, pattern: { regex: '^https://\S+$', message: Use an HTTPS URL } }
+          - { name: label, label: Display text, type: string, required: true }
+
+  - name: writings
+    label: Writings
+    type: collection
+    path: content/writings
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, published]
+      primary: title
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: published, label: Published, type: boolean, default: false }
+      - { name: summary, label: Summary, type: text, required: true }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: body, label: Content, type: rich-text }
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, published]
+      primary: title
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: published, label: Published, type: boolean, default: false }
+      - { name: summary, label: Summary, type: text, required: true }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: cover, label: Cover, type: image, required: true }
+      - { name: coverAlt, label: Alternative text, type: string, required: true }
+      - { name: coverWidth, label: Width in pixels, type: number, required: true, options: { min: 1 } }
+      - { name: coverHeight, label: Height in pixels, type: number, required: true, options: { min: 1 } }
+      - { name: body, label: Content, type: rich-text }
+
+  - name: gallery
+    label: Gallery
+    type: collection
+    path: content/gallery
+    filename: "{primary}.json"
+    view:
+      fields: [title, date, published]
+      primary: title
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: published, label: Published, type: boolean, default: false }
+      - { name: description, label: Description, type: text, required: true }
+      - name: photos
+        label: Photos (first image is the cover)
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - { name: src, label: Photo, type: image, required: true }
+          - { name: alt, label: Alternative text, type: string, required: true }
+          - { name: caption, label: Caption, type: string }
+          - { name: width, label: Width in pixels, type: number, required: true, options: { min: 1 } }
+          - { name: height, label: Height in pixels, type: number, required: true, options: { min: 1 } }

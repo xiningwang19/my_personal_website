@@ -1,5 +1,6 @@
 "use client";
 
+import profile from "@/content/profile.json";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -74,10 +75,7 @@ export function PersonalWebsite({
             {activeSection === "home" && (
               <section id="home" className="content-region">
                 <h2>Home</h2>
-                <p>
-                  Welcome. This is my personal website — a quiet place for my
-                  work, notes, and the things I am exploring.
-                </p>
+                <p>{profile.home}</p>
               </section>
             )}
 
@@ -183,11 +181,7 @@ export function PersonalWebsite({
             {activeSection === "about" && (
               <section id="about" className="content-region">
                 <h2>About</h2>
-                <p>
-                  I&apos;m Hsi-Ning Wang. I care about clear thinking, useful
-                  work, and simple digital experiences built with attention to
-                  detail.
-                </p>
+                <p>{profile.about}</p>
 
                 <div className="contact-block">
                   <h3>Contact</h3>
@@ -195,31 +189,31 @@ export function PersonalWebsite({
                     <li>
                       <span>ig</span>
                       <a
-                        href="https://www.instagram.com/hsiningwow/"
+                        href={profile.instagram.url}
                         target="_blank"
                         rel="noreferrer"
                       >
-                        @hsiningwow
+                        {profile.instagram.label}
                       </a>
                     </li>
                     <li>
                       <span>linkedin</span>
                       <a
-                        href="https://www.linkedin.com/in/hsiningwang/"
+                        href={profile.linkedin.url}
                         target="_blank"
                         rel="noreferrer"
                       >
-                        hsiningwang
+                        {profile.linkedin.label}
                       </a>
                     </li>
                     <li>
                       <span>github</span>
                       <a
-                        href="https://github.com/tonyxwang19"
+                        href={profile.github.url}
                         target="_blank"
                         rel="noreferrer"
                       >
-                        tonyxwang19
+                        {profile.github.label}
                       </a>
                     </li>
                   </ul>
