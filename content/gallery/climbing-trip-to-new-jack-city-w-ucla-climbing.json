@@ -6,31 +6,38 @@
   "photos": [
     {
       "src": "/gallery/New Jack City Album/6d59440bd452c6ca2c93e53c.jpg",
-      "alt": "I love the club merch"
+      "alt": "I love the club merch",
+      "caption": "I love the club merch"
     },
     {
       "src": "/gallery/New Jack City Album/6f7c74e0b9bcdb97922c6eb1.jpg",
-      "alt": "Group photo"
+      "alt": "Group photo",
+      "caption": "Group photo"
     },
     {
       "src": "/gallery/New Jack City Album/50dd67fde7b7c01819c9794d.jpg",
-      "alt": "Me at the top anchor"
+      "alt": "Me at the top anchor",
+      "caption": "Me at the top anchor"
     },
     {
       "src": "/gallery/New Jack City Album/847dc9e96216f44b30961ab0.jpg",
-      "alt": "après climbing"
+      "alt": "après climbing",
+      "caption": "après-climbing"
     },
     {
       "src": "/gallery/New Jack City Album/3006982e3bad15764f0bbd68.jpg",
-      "alt": "Wonderful line"
+      "alt": "Wonderful line",
+      "caption": "Wonderful line"
     },
     {
       "src": "/gallery/New Jack City Album/c2c8384228ada96cc7e07f3c.jpg",
-      "alt": "Walking to the crag"
+      "alt": "Walking to the crag",
+      "caption": "Walking to the crag"
     },
     {
       "src": "/gallery/New Jack City Album/1f8b6d2e59fd32ecb0adffd7.jpg",
-      "alt": "Climb up!"
+      "alt": "Climb up!",
+      "caption": "Climb up!"
     }
   ]
 }
