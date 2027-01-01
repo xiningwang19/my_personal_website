@@ -5,7 +5,7 @@ import { getAllProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Selected projects by Hsi-Ning Wang.",
+  description: "Selected projects by Xining Wang.",
 };
 
 export default function ProjectsPage() {

@@ -3,15 +3,15 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.hsiningwang.com"),
-  title: "Hsi-Ning Wang",
+  title: "Xining Wang",
   description:
-    "The personal website of Hsi-Ning Wang — a home for work, notes, and ideas.",
-  authors: [{ name: "Hsi-Ning Wang" }],
+    "The personal website of Xining Wang — a home for work, notes, and ideas.",
+  authors: [{ name: "Xining Wang" }],
   icons: {
     icon: "/logo.png",
   },
   openGraph: {
-    title: "Hsi-Ning Wang",
+    title: "Xining Wang",
     description: "A home for work, notes, and ideas.",
     type: "website",
   },

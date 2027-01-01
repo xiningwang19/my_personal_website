@@ -4,7 +4,7 @@ import { getAllWritings } from "@/lib/writings";
 
 export const metadata: Metadata = {
   title: "Writings",
-  description: "Notes and essays by Hsi-Ning Wang.",
+  description: "Notes and essays by Xining Wang.",
 };
 
 export default function WritingsPage() {

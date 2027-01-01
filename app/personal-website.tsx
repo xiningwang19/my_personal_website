@@ -46,8 +46,8 @@ export function PersonalWebsite({
   return (
     <>
       <header id="header">
-        <img src="/logo.png" alt="Hsi-Ning Wang logo" />
-        <h1>Hsi-Ning Wang</h1>
+        <img src="/logo.png" alt="Xining Wang logo" />
+        <h1>Xining Wang</h1>
 
         <nav aria-label="Main navigation">
           <ul className="main-menu">
@@ -224,7 +224,7 @@ export function PersonalWebsite({
         </div>
       </main>
 
-      <footer>© {new Date().getFullYear()} Hsi-Ning Wang</footer>
+      <footer>© {new Date().getFullYear()} Xining Wang</footer>
     </>
   );
 }
