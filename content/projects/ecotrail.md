@@ -1,16 +1,19 @@
 ---
 title: EcoTrail
-date: "2027-01-01"
+date: 2025-09-01
 published: true
-summary: An iPhone app that helps hikers and trail runners identify litter, log pickups, and find local cleanups.
-cover: /projects/ecotrail.png
-coverAlt: EcoTrail project overview with trail litter photos, the cleanup map, and the iPhone camera interface.
+summary: >-
+  An iPhone app that helps hikers and trail runners identify litter, log
+  pickups, and find local cleanups.
 tags:
   - SwiftUI
   - Core ML
   - MapKit
+cover: /projects/ecotrail.png
+coverAlt: >-
+  EcoTrail project overview with trail litter photos, the cleanup map, and the
+  iPhone camera interface.
 ---
-
 ## Why I started EcoTrail
 
 On trail runs, I kept seeing litter along the routes I loved. I started EcoTrail to make picking it up a small, repeatable part of a run or hike.
