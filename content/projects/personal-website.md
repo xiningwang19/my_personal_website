@@ -1,16 +1,15 @@
 ---
-title: "Personal Website"
-date: "2026-07-26"
-summary: "A file-driven personal website for projects, writings, and photo sets."
-cover: "/logo.png"
-coverAlt: "Portrait used as the Hsi-Ning Wang website logo"
+title: Personal Website
+date: 2026-07-26
+published: true
+summary: A file-driven personal website for projects, writings, and photo sets.
 tags:
   - Next.js
   - TypeScript
   - Vercel
-published: true
+cover: /projects/1be712534ccf5fb37dd97bea.png
+coverAlt: Website Main page
 ---
-
 ## Overview
 
 This website is a quiet home for my work, notes, and visual collections. It keeps the original cosmic visual language while using a simple content structure that can grow over time.
