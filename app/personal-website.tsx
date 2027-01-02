@@ -32,6 +32,18 @@ export function PersonalWebsite({
 }) {
   const [activeSection, setActiveSection] = useState<Section>("home");
 
+  const latest = [
+    ...galleryGroups.map(({ title, date, slug }) => ({
+      title, date, category: "Gallery", href: `/gallery/${slug}`,
+    })),
+    ...projects.map(({ title, date, slug }) => ({
+      title, date, category: "Project", href: `/projects/${slug}`,
+    })),
+    ...writings.map(({ title, date, slug }) => ({
+      title, date, category: "Writing", href: `/writings/${slug}`,
+    })),
+  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+
   useEffect(() => {
     function syncWithHash() {
       const section = window.location.hash.slice(1);
@@ -76,6 +88,22 @@ export function PersonalWebsite({
               <section id="home" className="content-region">
                 <h2>Home</h2>
                 <p>{profile.home}</p>
+                {latest.length > 0 && (
+                  <section className="latest" aria-labelledby="latest-heading">
+                    <h3 id="latest-heading">Latest</h3>
+                    <ol className="writing-list">
+                      {latest.map(({ href, category, title, date }) => (
+                        <li key={href}>
+                          <Link href={href}>
+                            <small>{category}</small>
+                            <strong>{title}</strong>
+                            <time dateTime={date}>{date}</time>
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
               </section>
             )}
 

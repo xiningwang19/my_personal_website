@@ -735,3 +735,33 @@ footer {
     gap: 3rem;
   }
 }
+
+.latest {
+  margin-top: 4rem;
+}
+
+.latest .writing-list a {
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.4rem 2rem;
+  padding: 1.4rem 0;
+}
+
+.latest .writing-list strong {
+  font-size: 1.8rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .latest .writing-list a {
+    grid-template-columns: 1fr auto;
+  }
+
+  .latest .writing-list strong {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+}
+
+.latest .writing-list time {
+  grid-area: 1 / -2 / 2 / -1;
+}
